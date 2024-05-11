@@ -19,7 +19,8 @@ SOURCES += \
     src/Graph/Graph.cpp \
     src/Graph/Vertex.cpp \
     src/IO/GraphReader.cpp\
-    src/IO/GraphWriter.cpp
+    src/IO/GraphWriter.cpp\
+    src/gvl/gvl.cpp
 
 
 HEADERS += \
@@ -30,7 +31,8 @@ HEADERS += \
     inc/IO/GraphWriter.hpp\
     inc/DataStructures/AdjacencyList.hpp \
     inc/DataStructures/AdjacencyMatrix.hpp \
-    inc/DataStructures/IncidenceMatrix.hpp
+    inc/DataStructures/IncidenceMatrix.hpp\
+    inc/gvl/gvl.h
 
 
 # Default rules for deployment.
