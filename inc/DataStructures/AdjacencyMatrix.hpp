@@ -11,7 +11,10 @@ private:
 public:
     AdjacencyMatrix(int verticesCount, bool directed);
     void addEdge(int source, int destination);
+    void delEdge(int source, int destination);
     bool isEdge(int source, int destination) const;
+    int size();
+    std::vector<std::vector<bool>>& matrix();
 };
 
 #endif // ADJACENCYMATRIX_H
