@@ -8,6 +8,8 @@
 #include <string>
 #include <fstream>
 #include <iostream>
+#include <unordered_map>
+#include <limits>
 
 class GAGraph{
     private:
@@ -16,6 +18,9 @@ class GAGraph{
         bool _directed;
         bool _withNegative;
         std::map<std::pair<int,int>, std::string> _edgeProp;
+        std::map<int, std::string> _vertProp;
+        std::multimap<int, int> _dfsTree;
+        std::vector<bool> _visited;
     public:
         GAGraph() : _adjMatrix({0,0}), _verticesCount(0), _directed(false), _withNegative(false) {};
         GAGraph(const GAGraph& other) = delete;
@@ -26,9 +31,12 @@ class GAGraph{
         AdjacencyMatrix& adjMatrix();
         void render(std::ostream& out);
         void addEdgeProperty(int source, int destination, std::string name, std::string value);
+        void addVertProperty(int vert, std::string name, std::string value);
         void addEdge(int source, int destination);
         void delEdge(int source, int destination);
         bool isEdge(int source, int destination);
+        void dfs(int node);
+        void getDfsTree();
 };
 
 #endif

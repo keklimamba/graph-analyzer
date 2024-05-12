@@ -5,13 +5,16 @@
 
 int main(int argc, char *argv[]) {
   GAGraph graph;
-  graph.setSize(5);
-  graph.adjMatrix() = AdjacencyMatrix(5, false);
-  std::cout<<graph.adjMatrix().matrix().size();
-  graph.addEdge(0,1);
-  graph.addEdgeProperty(0,1,"color","red");
-  std::ofstream out("out.gv");
-  graph.render(out);
-  out.close();
+  graph.setSize(10);
+  graph.adjMatrix() = AdjacencyMatrix(10, false);
+  srand(time(0));
+  const int V = 10;
+  const int numEdges = 20;
+  for (int i = 0; i < numEdges; ++i) {
+        int u = rand() % V;
+        int v = rand() % V;
+        graph.addEdge(u, v);
+    }
+  graph.getDfsTree();  
   return 0;
 }
