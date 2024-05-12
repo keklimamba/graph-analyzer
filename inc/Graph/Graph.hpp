@@ -10,6 +10,7 @@
 #include <iostream>
 #include <unordered_map>
 #include <limits>
+#include <queue>
 
 class GAGraph{
     private:
@@ -19,10 +20,11 @@ class GAGraph{
         bool _withNegative;
         std::map<std::pair<int,int>, std::string> _edgeProp;
         std::map<int, std::string> _vertProp;
-        std::multimap<int, int> _dfsTree;
+        std::map<int, int> _dfsTree;
+        std::map<int, int> _bfsTree;
         std::vector<bool> _visited;
     public:
-        GAGraph() : _adjMatrix({0,0}), _verticesCount(0), _directed(false), _withNegative(false) {};
+        GAGraph() : _adjMatrix({0,0}), _verticesCount(0), _directed(true), _withNegative(false) {};
         GAGraph(const GAGraph& other) = delete;
         GAGraph(GAGraph&& other) = delete;
         GAGraph& operator= (GAGraph&& other) = delete;
@@ -37,6 +39,8 @@ class GAGraph{
         bool isEdge(int source, int destination);
         void dfs(int node);
         void getDfsTree();
+        void bfs(int node);
+        void getBfsTree();
 };
 
 #endif

@@ -6,7 +6,7 @@
 int main(int argc, char *argv[]) {
   GAGraph graph;
   graph.setSize(10);
-  graph.adjMatrix() = AdjacencyMatrix(10, false);
+  graph.adjMatrix() = AdjacencyMatrix(10, true);
   srand(time(0));
   const int V = 10;
   const int numEdges = 20;
@@ -15,6 +15,6 @@ int main(int argc, char *argv[]) {
         int v = rand() % V;
         graph.addEdge(u, v);
     }
-  graph.getDfsTree();  
+  graph.getBfsTree();  
   return 0;
 }

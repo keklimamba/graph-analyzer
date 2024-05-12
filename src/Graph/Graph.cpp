@@ -68,7 +68,7 @@ void GAGraph::delEdge(int source, int destination){
 void GAGraph::dfs(int node = 0) {
     this->_visited[node] = true;
     for (int nextNode = 0; nextNode < this->_adjMatrix.size(); ++nextNode) {
-        if (this->_adjMatrix.isEdge(node,nextNode) && !this->_visited[nextNode]) { 
+        if (this->isEdge(node,nextNode) && !this->_visited[nextNode]) { 
             this->_dfsTree.insert({nextNode, node}); 
             dfs(nextNode);
         }
@@ -80,9 +80,37 @@ void GAGraph::getDfsTree(){
     this->_visited.assign(this->_visited.size(), false);
     this->_dfsTree.clear();
     this->dfs();
-    std::cout << "Дерево обхода в глубину:" << std::endl;
     for (const auto& entry : _dfsTree) {
-        std::cout << "Вершина " << entry.first << ", предок: " << entry.second << std::endl;
+        this->addEdgeProperty(entry.second, entry.first, "color", "red");
+    }
+    std::ofstream out("out.gv");
+    this->render(out);
+    out.close();
+    system("dot -Tsvg out.gv > out.svg");
+    system("display out.svg");
+}
+
+void GAGraph::bfs(int node = 0){
+    std::queue<int> q;
+    this->_visited[node] = true;
+    q.push(node);
+    while (!q.empty()) {
+        int current = q.front(); q.pop();
+        for (int neighbor = 0; neighbor < this->_verticesCount; ++neighbor) {
+            if (this->isEdge(current, neighbor) && !this->_visited[neighbor]) {
+                this->_visited[neighbor] = true;
+                this->_bfsTree.insert({neighbor, current});
+                q.push(neighbor);
+            }
+        }
+    }
+}
+void GAGraph::getBfsTree(){
+    this->_visited.reserve(this->_verticesCount);
+    this->_visited.assign(this->_visited.size(), false);
+    this->_bfsTree.clear();
+    this->bfs();
+    for (const auto& entry : _bfsTree) {
         this->addEdgeProperty(entry.second, entry.first, "color", "red");
     }
     std::ofstream out("out.gv");
