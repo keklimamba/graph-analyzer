@@ -15,22 +15,22 @@ SOURCES += \
     src/DataStructures/AdjacencyList.cpp \
     src/DataStructures/AdjacencyMatrix.cpp \
     src/DataStructures/IncidenceMatrix.cpp \
-    src/Graph/Edge.cpp \
     src/Graph/Graph.cpp \
-    src/Graph/Vertex.cpp \
     src/IO/GraphReader.cpp\
     src/IO/GraphWriter.cpp\
+    src/MainWindow/MainWindow.cpp\
 
 
 HEADERS += \
-    inc/Graph/Edge.hpp \
     inc/Graph/Graph.hpp \
-    inc/Graph/Vertex.hpp \
     inc/IO/GraphReader.hpp\
     inc/IO/GraphWriter.hpp\
     inc/DataStructures/AdjacencyList.hpp \
     inc/DataStructures/AdjacencyMatrix.hpp \
     inc/DataStructures/IncidenceMatrix.hpp\
+    inc/MainWindow/MainWindow.hpp\
+
+RESOURCES += res.qrc\
 
 
 # Default rules for deployment.

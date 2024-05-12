@@ -3,7 +3,10 @@
 AdjacencyMatrix& GAGraph::adjMatrix(){
     return this->_adjMatrix;
 }
+//uncomplete
 void GAGraph::setSize(int size){
+    this->_adjMatrix.matrix().assign(size, std::vector<bool>(size, false));
+    this->_adjMatrix.setSize(size);
     this->_verticesCount = size;
 }
 //uncomplete
@@ -34,6 +37,7 @@ void GAGraph::render(std::ostream& out){
         out<<"\n}";
         return;
     }
+
 }
 //complete
 void GAGraph::addVertProperty(int vert, std::string name, std::string value){
@@ -64,8 +68,12 @@ void GAGraph::addEdge(int source, int destination){
 void GAGraph::delEdge(int source, int destination){
     this->_adjMatrix.delEdge(source, destination);
 }
-
-void GAGraph::dfs(int node = 0) {
+void GAGraph::setDirection(bool isdir){
+    this->_directed = isdir;
+    _adjMatrix.setDirection(isdir);
+}
+void GAGraph::dfs(int node) {
+    if(_visited[node]) return;
     this->_visited[node] = true;
     for (int nextNode = 0; nextNode < this->_adjMatrix.size(); ++nextNode) {
         if (this->isEdge(node,nextNode) && !this->_visited[nextNode]) { 
@@ -74,23 +82,21 @@ void GAGraph::dfs(int node = 0) {
         }
     }
 }
-
-void GAGraph::getDfsTree(){
+void GAGraph::getDfsTree(int vert){
     this->_visited.reserve(this->_verticesCount);
     this->_visited.assign(this->_visited.size(), false);
     this->_dfsTree.clear();
-    this->dfs();
+    this->_edgeProp.clear();
+    this->dfs(vert);
     for (const auto& entry : _dfsTree) {
         this->addEdgeProperty(entry.second, entry.first, "color", "red");
     }
-    std::ofstream out("out.gv");
+    std::ofstream out("dfs.gv");
     this->render(out);
     out.close();
-    system("dot -Tsvg out.gv > out.svg");
-    system("display out.svg");
+    system("dot -Tsvg dfs.gv > dfs.svg");
 }
-
-void GAGraph::bfs(int node = 0){
+void GAGraph::bfs(int node){
     std::queue<int> q;
     this->_visited[node] = true;
     q.push(node);
@@ -103,19 +109,20 @@ void GAGraph::bfs(int node = 0){
                 q.push(neighbor);
             }
         }
+        std::cout<<'\n';
     }
 }
 void GAGraph::getBfsTree(){
     this->_visited.reserve(this->_verticesCount);
     this->_visited.assign(this->_visited.size(), false);
     this->_bfsTree.clear();
+    this->_edgeProp.clear();
     this->bfs();
     for (const auto& entry : _bfsTree) {
         this->addEdgeProperty(entry.second, entry.first, "color", "red");
     }
-    std::ofstream out("out.gv");
+    std::ofstream out("bfs.gv");
     this->render(out);
     out.close();
-    system("dot -Tsvg out.gv > out.svg");
-    system("display out.svg");
+    system("dot -Tsvg bfs.gv > bfs.svg");
 }

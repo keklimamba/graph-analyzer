@@ -1,0 +1,9 @@
+<!DOCTYPE RCC>
+<RCC version="1.0">
+<qresource>
+    <file>img/home.svg</file>
+    <file>img/load.svg</file>
+    <file>img/metrics.svg</file>
+    <file>img/algo.svg</file>
+</qresource>
+</RCC>

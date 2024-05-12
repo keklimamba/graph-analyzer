@@ -15,6 +15,8 @@ public:
     bool isEdge(int source, int destination) const;
     int size();
     std::vector<std::vector<bool>>& matrix();
+    void setDirection(bool isdir);
+    void setSize(int size);
 };
 
 #endif // ADJACENCYMATRIX_H

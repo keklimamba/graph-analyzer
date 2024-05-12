@@ -3,6 +3,7 @@
 #include "../DataStructures/AdjacencyList.hpp"
 #include "../DataStructures/AdjacencyMatrix.hpp"
 #include "../DataStructures/IncidenceMatrix.hpp"
+#include "../IO/GraphReader.hpp"
 #include <map>
 #include <utility>
 #include <string>
@@ -14,6 +15,7 @@
 
 class GAGraph{
     private:
+        GraphReader _reader;
         AdjacencyMatrix _adjMatrix;
         int _verticesCount;
         bool _directed;
@@ -37,10 +39,11 @@ class GAGraph{
         void addEdge(int source, int destination);
         void delEdge(int source, int destination);
         bool isEdge(int source, int destination);
-        void dfs(int node);
-        void getDfsTree();
-        void bfs(int node);
+        void dfs(int node=0);
+        void getDfsTree(int vert=0);
+        void bfs(int node=0);
         void getBfsTree();
+        void setDirection(bool isdir);
 };
 
 #endif

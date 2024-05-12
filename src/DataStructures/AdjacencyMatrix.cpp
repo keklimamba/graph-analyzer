@@ -33,5 +33,13 @@ std::vector<std::vector<bool>>& AdjacencyMatrix::matrix(){
     return this->_matrix;
 } 
 
+void AdjacencyMatrix::setDirection(bool isdir){
+    this->_directed = isdir;
+}
+
+void AdjacencyMatrix::setSize(int size){
+    this->_verticesCount = size;
+}
+
 
 
