@@ -10,6 +10,8 @@
 #include <QPushButton>
 #include <QStackedWidget>
 #include <iostream>
+#include <QScrollArea>
+#include <QTableWidget>
 #include "../Graph/Graph.hpp"
 #include "../IO/GraphReader.hpp"
 

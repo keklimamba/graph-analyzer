@@ -1,72 +1,68 @@
 #include "../../inc/IO/GraphReader.hpp"
-#include <iostream>
-#include <fstream>
 
-std::vector<std::vector<bool>> GraphReader::readGraph(const std::string& filename, GraphType graphType) {
-    std::vector<std::vector<bool>> graph;
+void GraphReader::readAdjacencyMatrix(const std::string& filename, AdjacencyMatrix& matrix) {
+    std::string line;
     std::ifstream file(filename);
     if (!file.is_open()) {
-        std::cerr << "Ошибка открытия файла: " << filename << std::endl;
-        return graph;
+        throw std::runtime_error("File opening error.");
     }
-
-    switch (graphType) {
-        case GraphType::AdjacencyMatrix:
-            graph = readAdjacencyMatrix(file);
-            break;
-        case GraphType::IncidenceMatrix:
-            graph = readIncidenceMatrix(file);
-            break;
-        case GraphType::AdjacencyList:
-            graph = readAdjacencyList(file);
-            break;
-    }
-
-    file.close();
-    return graph;
-}
-
-std::vector<std::vector<bool>> GraphReader::readAdjacencyMatrix(std::ifstream& file) {
-    std::vector<std::vector<bool>> graph;
-    std::string line;
+    uint64_t source = 0;
     while (std::getline(file, line)) {
         std::istringstream iss(line);
-        std::vector<bool> row;
-        bool num;
+        int num;
+        uint64_t dest = 0;
         while (iss >> num) {
-            row.push_back(num);
-        }
-        graph.push_back(row);
-    }
-    return graph;
-}
-
-std::vector<std::vector<bool>> GraphReader::readIncidenceMatrix(std::ifstream& file) {
-    std::vector<std::vector<bool>> graph;
-    std::string line;
-    while (std::getline(file, line)) {
-        std::vector<bool> row;
-        for (char c : line) {
-            if (c != ' ') {
-                row.push_back(c - '0');
+            dest++;
+            if(num){
+                matrix.addEdge(source,dest,num);
             }
         }
-        graph.push_back(row);
+        source++;
     }
-    return graph;
 }
 
-std::vector<std::vector<bool>> GraphReader::readAdjacencyList(std::ifstream& file) {
-    std::vector<std::vector<bool>> graph;
+void GraphReader::readIncidenceMatrix(const std::string& filename, IncidenceMatrix& matrix) {
+    std::vector<std::vector<std::pair<int,int>>> graph;
     std::string line;
+    std::ifstream file(filename);
+    uint64_t edges = 0, vert = 0;
+    if (!file.is_open()) {
+        throw std::runtime_error("File opening error.");
+    }
     while (std::getline(file, line)) {
-        std::vector<bool> row;
-        for (char c : line) {
-            if (c != ' ') {
-                row.push_back(c - '0');
-            }
+        std::istringstream iss(line);
+        std::vector<std::pair<int,int>> row;
+        vert++;
+        int num; int dest = 0;
+        while(iss>>num){
+            dest++;
+            row.push_back({dest, num});
+            if (num) edges++;
         }
         graph.push_back(row);
     }
-    return graph;
+    file.close();
+    matrix.matrix() = graph;
+    matrix.setSize(vert, edges); 
+    return;
+}
+
+void GraphReader::readAdjacencyList(const std::string& filename, AdjacencyList& list) {
+    std::string line;
+    std::ifstream file(filename);
+    if (!file.is_open()) {
+        throw std::runtime_error("File opening error.");
+    }
+    uint64_t source = 0, flag = 0;
+    while (std::getline(file, line)) {
+        std::istringstream iss(line);
+        uint64_t dest=0, num;
+        while(iss>>dest>>num){
+            if(!list.isEdge(source, dest)){
+                list.addEdge(source,dest,num);
+            }
+        }
+        source++;
+    }
+    file.close();
 }

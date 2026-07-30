@@ -4,21 +4,18 @@
 #include <vector>
 #include <string>
 #include <sstream>
+#include <exception>
+#include <iostream>
+#include <fstream>
+#include "../DataStructures/AdjacencyList.hpp"
+#include "../DataStructures/IncidenceMatrix.hpp"
+#include "../DataStructures/AdjacencyMatrix.hpp"
 
 class GraphReader {
 public:
-    enum class GraphType {
-        AdjacencyMatrix,
-        IncidenceMatrix,
-        AdjacencyList
-    };
-
-    static std::vector<std::vector<bool>> readGraph(const std::string& filename, GraphType graphType);
-
-private:
-    static std::vector<std::vector<bool>> readAdjacencyMatrix(std::ifstream& file);
-    static std::vector<std::vector<bool>> readIncidenceMatrix(std::ifstream& file);
-    static std::vector<std::vector<bool>> readAdjacencyList(std::ifstream& file);
+    static void readAdjacencyMatrix(const std::string& filename, AdjacencyMatrix& matrix);
+    static void readIncidenceMatrix(const std::string& filename,IncidenceMatrix& matrix);
+    static void readAdjacencyList(const std::string& filename, AdjacencyList& list);
 };
 
 #endif // GRAPHREADER_H
